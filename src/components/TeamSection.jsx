@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { teamMembers, siteConfig } from '@/data/siteData';
+import { productionFocus } from '@/data/siteData';
 
 export default function TeamSection() {
   return (
@@ -11,13 +11,13 @@ export default function TeamSection() {
         <div className="row">
           <div className="col-lg-12">
             <div className="section-title team__title">
-              <span>Nice to meet</span>
-              <h2>OUR Team</h2>
+              <span>Professional videography in the UAE</span>
+              <h2>Experience across every stage</h2>
             </div>
           </div>
         </div>
         <div className="row">
-          {teamMembers.map((member) => (
+          {productionFocus.map((member) => (
             <div key={member.name} className="col-lg-3 col-md-6 col-sm-6 p-0">
               <div
                 className={`team__item ${member.modifier} set-bg`}
@@ -26,28 +26,14 @@ export default function TeamSection() {
                 <div className="team__item__text">
                   <h4>{member.name}</h4>
                   <p>{member.role}</p>
-                  <div className="team__item__social">
-                    <a href={siteConfig.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} Facebook`}>
-                      <i className="fa fa-facebook" aria-hidden="true" />
-                    </a>
-                    <a href={siteConfig.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} Twitter`}>
-                      <i className="fa fa-twitter" aria-hidden="true" />
-                    </a>
-                    <a href={siteConfig.socials.dribbble} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} Dribbble`}>
-                      <i className="fa fa-dribbble" aria-hidden="true" />
-                    </a>
-                    <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} Instagram`}>
-                      <i className="fa fa-instagram" aria-hidden="true" />
-                    </a>
-                  </div>
                 </div>
               </div>
             </div>
           ))}
           <div className="col-lg-12 p-0">
             <div className="team__btn">
-              <Link href="/about" className="primary-btn">
-                Meet Our Team
+              <Link href="/contact" className="primary-btn">
+                Plan a video project
               </Link>
             </div>
           </div>

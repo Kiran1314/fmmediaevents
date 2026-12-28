@@ -3,15 +3,15 @@ import Breadcrumb from '@/components/Breadcrumb';
 import { blogPosts } from '@/data/siteData';
 
 export const metadata = {
-  title: 'Blog | Video Marketing, Storytelling & Production Insights',
+  title: 'UAE Videography Insights | FM Media',
   description:
-    'Read expert articles on social media video sharing, 6-second bumper ads, recruitment videos, and digital video marketing strategies.',
+    'Practical guidance on planning event coverage, corporate films, brand videos, and social content in the UAE.',
   alternates: {
     canonical: '/blog',
   },
   openGraph: {
-    title: 'Blog | Videograph',
-    description: 'Video production insights, social video strategy, and studio updates.',
+    title: 'Video Insights | FM Media',
+    description: 'Ideas and practical guidance for your next video project.',
     url: '/blog',
     images: ['/img/blog/blog-hero.jpg'],
   },
@@ -30,10 +30,7 @@ export default function BlogPage() {
                 <article className="blog__item">
                   <h4>{post.title}</h4>
                   <ul>
-                    <li>
-                      <time dateTime={post.isoDate}>{post.date}</time>
-                    </li>
-                    <li>{post.commentsCount}</li>
+                    <li>By {post.author}</li>
                   </ul>
                   <p>{post.excerpt}</p>
                   <Link href={`/blog/${post.slug}`}>

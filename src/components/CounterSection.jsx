@@ -42,7 +42,7 @@ export default function CounterSection() {
   }, [started]);
 
   return (
-    <section className="counter" ref={sectionRef} aria-label="Studio Milestones">
+    <section className="counter" ref={sectionRef} aria-label="Videography experience and approach">
       <div className="container">
         <div className="counter__content">
           <div className="row">

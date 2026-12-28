@@ -2,6 +2,7 @@ import { blogPosts, siteConfig } from '@/data/siteData';
 
 export default function sitemap() {
   const baseUrl = siteConfig.url;
+  if (!baseUrl) return [];
 
   const staticRoutes = ['', '/about', '/services', '/portfolio', '/blog', '/contact'].map(
     (route) => ({
@@ -14,7 +15,7 @@ export default function sitemap() {
 
   const blogRoutes = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.isoDate),
+    lastModified: post.isoDate ? new Date(post.isoDate) : new Date(),
     changeFrequency: 'monthly',
     priority: 0.7,
   }));

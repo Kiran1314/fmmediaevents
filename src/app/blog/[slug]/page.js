@@ -31,8 +31,8 @@ export async function generateMetadata({ params }) {
       type: 'article',
       title: post.title,
       description: post.excerpt,
-      url: `/blog/${post.slug}`,
-      publishedTime: post.isoDate,
+      url: siteConfig.url ? `${siteConfig.url}/blog/${post.slug}` : `/blog/${post.slug}`,
+      ...(post.isoDate ? { publishedTime: post.isoDate } : {}),
       authors: [post.author],
       tags: post.tags,
       images: [
@@ -71,25 +71,32 @@ export default async function BlogDetailsPage({ params }) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
-    image: `${siteConfig.url}${post.heroImage}`,
-    datePublished: post.isoDate,
-    dateModified: post.isoDate,
+    image: siteConfig.url ? `${siteConfig.url}${post.heroImage}` : post.heroImage,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: post.author,
     },
     publisher: {
       '@type': 'Organization',
       name: siteConfig.legalName,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteConfig.url}/img/logo.png`,
-      },
+      ...(siteConfig.url
+        ? {
+            logo: {
+              '@type': 'ImageObject',
+              url: `${siteConfig.url}/img/fmedia-main-logo.png`,
+            },
+          }
+        : {}),
     },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `${siteConfig.url}/blog/${post.slug}`,
-    },
+    ...(post.isoDate ? { datePublished: post.isoDate, dateModified: post.isoDate } : {}),
+    ...(siteConfig.url
+      ? {
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${siteConfig.url}/blog/${post.slug}`,
+          },
+        }
+      : {}),
   };
 
   return (
@@ -107,13 +114,12 @@ export default async function BlogDetailsPage({ params }) {
               <div className="blog__hero__text">
                 <h1>{post.title}</h1>
                 <ul>
-                  <li>
-                    by <span>{post.author}</span>
-                  </li>
-                  <li>
-                    <time dateTime={post.isoDate}>{post.date}</time>
-                  </li>
-                  <li>{post.commentsCount}</li>
+                  <li>By <span>{post.author}</span></li>
+                  {post.isoDate && (
+                    <li>
+                      <time dateTime={post.isoDate}>{post.date}</time>
+                    </li>
+                  )}
                 </ul>
               </div>
             </div>
@@ -170,7 +176,7 @@ export default async function BlogDetailsPage({ params }) {
                         </div>
                         <div className="blog__details__option__item__text">
                           <h6>{prevPost.title}</h6>
-                          <span>{prevPost.date}</span>
+                          {prevPost.date && <span>{prevPost.date}</span>}
                         </div>
                       </Link>
                     </div>
@@ -187,7 +193,7 @@ export default async function BlogDetailsPage({ params }) {
                         </div>
                         <div className="blog__details__option__item__text">
                           <h6>{nextPost.title}</h6>
-                          <span>{nextPost.date}</span>
+                          {nextPost.date && <span>{nextPost.date}</span>}
                         </div>
                       </Link>
                     </div>
@@ -207,7 +213,7 @@ export default async function BlogDetailsPage({ params }) {
                             height={160}
                           />
                           <h5>{rPost.title}</h5>
-                          <span>{rPost.date}</span>
+                          {rPost.date && <span>{rPost.date}</span>}
                         </Link>
                       </div>
                     ))}
@@ -215,18 +221,11 @@ export default async function BlogDetailsPage({ params }) {
                 </div>
 
                 <div className="blog__details__comment">
-                  <h4>Leave a comment</h4>
-                  <form action="#">
-                    <div className="input__list">
-                      <input type="text" placeholder="Name" aria-label="Name" required />
-                      <input type="email" placeholder="Email" aria-label="Email" required />
-                      <input type="text" placeholder="Website" aria-label="Website" />
-                    </div>
-                    <textarea placeholder="Comment" aria-label="Comment" required />
-                    <button type="submit" className="site-btn">
-                      Send Message
-                    </button>
-                  </form>
+                  <h4>Planning a video project?</h4>
+                  <p>Share your goals and filming details to start shaping the right approach.</p>
+                  <Link href="/contact" className="site-btn">
+                    Contact FM Media
+                  </Link>
                 </div>
               </div>
             </div>

@@ -2,15 +2,15 @@ import Breadcrumb from '@/components/Breadcrumb';
 import PortfolioGrid from '@/components/PortfolioGrid';
 
 export const metadata = {
-  title: 'Portfolio | Commercial, Branding & eCommerce Video Showcase',
+  title: 'Videography Portfolio | FM Media UAE',
   description:
-    'Browse our curated video production portfolio across branding, digital marketing, web campaigns, photography, and eCommerce commercials.',
+    'Explore video work across live events, corporate films, brand stories, interviews, and social content.',
   alternates: {
     canonical: '/portfolio',
   },
   openGraph: {
-    title: 'Portfolio | Videograph',
-    description: 'Explore our latest commercial films, brand reels, and photography showcases.',
+    title: 'Videography Portfolio | FM Media',
+    description: 'A selection of video styles and production work for UAE businesses, events, and brands.',
     url: '/portfolio',
     images: ['/img/portfolio/portfolio-1.jpg'],
   },

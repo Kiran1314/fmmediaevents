@@ -57,8 +57,8 @@ export default function LatestBlogSection() {
         <div className="row">
           <div className="col-lg-12">
             <div className="section-title center-title">
-              <span>Our Blog</span>
-              <h2>Blog Update</h2>
+              <span>Ideas for your next production</span>
+              <h2>Video insights</h2>
             </div>
           </div>
         </div>
@@ -87,10 +87,7 @@ export default function LatestBlogSection() {
                   <article className="blog__item latest__item">
                     <h4>{post.title}</h4>
                     <ul>
-                      <li>
-                        <time dateTime={post.isoDate}>{post.date}</time>
-                      </li>
-                      <li>{post.commentsCount}</li>
+                      <li>By {post.author}</li>
                     </ul>
                     <p>{post.excerpt}</p>
                     <Link href={`/blog/${post.slug}`} tabIndex={isClone ? -1 : undefined}>

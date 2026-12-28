@@ -20,9 +20,9 @@ const josefinFont = Josefin_Sans({
 });
 
 export const metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: siteConfig.url ? new URL(siteConfig.url) : undefined,
   title: {
-    default: `${siteConfig.name} | Creative Video Production & Videographer Portfolio`,
+    default: `${siteConfig.name} | UAE Videographer & Video Production`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -35,23 +35,23 @@ export const metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: siteConfig.url,
+    locale: 'en_AE',
+    ...(siteConfig.url ? { url: siteConfig.url } : {}),
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Creative Video Production & Videographer Portfolio`,
+    title: `${siteConfig.name} | UAE Videographer & Video Production`,
     description: siteConfig.description,
     images: [
       {
         url: '/img/hero/hero-1.jpg',
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} Production Studio`,
+        alt: `${siteConfig.name} Videography`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} | Creative Video Production & Videographer Portfolio`,
+    title: `${siteConfig.name} | UAE Videographer & Video Production`,
     description: siteConfig.description,
     images: ['/img/hero/hero-1.jpg'],
   },
@@ -73,21 +73,15 @@ export default function RootLayout({ children }) {
     '@context': 'https://schema.org',
     '@type': 'VideoProductionCompany',
     name: siteConfig.legalName,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/img/logo.png`,
-    image: `${siteConfig.url}/img/hero/hero-1.jpg`,
+    ...(siteConfig.url
+      ? {
+          url: siteConfig.url,
+          logo: `${siteConfig.url}/img/fmedia-main-logo.png`,
+          image: `${siteConfig.url}/img/hero/hero-1.jpg`,
+        }
+      : {}),
     description: siteConfig.description,
-    email: siteConfig.email,
-    telephone: siteConfig.phones[0],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: siteConfig.address.street,
-      addressLocality: siteConfig.address.city,
-      addressRegion: siteConfig.address.region,
-      postalCode: siteConfig.address.postalCode,
-      addressCountry: siteConfig.address.country,
-    },
-    sameAs: Object.values(siteConfig.socials),
+    areaServed: 'United Arab Emirates',
   };
 
   return (

@@ -7,9 +7,9 @@ import LatestBlogSection from '@/components/LatestBlogSection';
 import { coreServices } from '@/data/siteData';
 
 export const metadata = {
-  title: 'Videograph | Videographer Portfolio & Full-Service Video Production',
+  title: 'FM Media | UAE Videographer & Video Production',
   description:
-    'Award-winning video production studio offering motion graphics, scriptwriting, video editing, commercial filming, and digital video distribution.',
+    'Professional event, corporate, and brand videography across the UAE, with nearly a decade of experience from filming through final edit.',
   alternates: {
     canonical: '/',
   },
@@ -27,12 +27,12 @@ export default function HomePage() {
             <div className="col-lg-4">
               <div className="services__title">
                 <div className="section-title">
-                  <span>Our services</span>
-                  <h2>What We do?</h2>
+                  <span>Videography & production</span>
+                  <h2>Video that tells your story</h2>
                 </div>
                 <p>
-                  If you hire a videographer of our team you will get a video professional to make a custom
-                  video for your business and, once the project is over.
+                  From the first conversation to the final edit, get thoughtful video production shaped
+                  around your audience, message, and location in the UAE.
                 </p>
                 <Link href="/services" className="primary-btn">
                   View all services
@@ -72,9 +72,9 @@ export default function HomePage() {
           <div className="row">
             <div className="col-lg-8">
               <div className="callto__text">
-                <h2>Fresh Ideas, Fresh Moments Giving Wings to your Stories.</h2>
-                <p>INC5000, Best places to work 2019</p>
-                <Link href="/contact">Start your stories</Link>
+                <h2>Give your next project a story worth watching.</h2>
+                <p>Professional videography in the UAE, backed by nearly a decade of experience.</p>
+                <Link href="/contact">Tell us about your project</Link>
               </div>
             </div>
           </div>

@@ -42,7 +42,7 @@ export default function VideoModal({ videoUrl, onClose }) {
         </button>
         <iframe
           src={getEmbedUrl(videoUrl)}
-          title="Videograph Showreel Video"
+          title="FM Media Video"
           width="100%"
           height="100%"
           style={{ border: 0 }}

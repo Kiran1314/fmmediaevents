@@ -1,17 +1,16 @@
 import Breadcrumb from '@/components/Breadcrumb';
 import ContactForm from '@/components/ContactForm';
-import { siteConfig } from '@/data/siteData';
 
 export const metadata = {
-  title: 'Contact Us | Request a Video Production Quote',
+  title: 'Contact FM Media | Plan a UAE Video Project',
   description:
-    'Get in touch with Videograph Production Studio for commercial video quotes, motion graphics inquiries, and filming schedules.',
+    'Share your project, location, and timeline to discuss event, corporate, or brand videography in the UAE.',
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
-    title: 'Contact Us | Videograph',
-    description: 'Reach out to our production team in Los Angeles or send a project inquiry online.',
+    title: 'Contact FM Media',
+    description: 'Tell us about your video project and discuss the next steps with FM Media.',
     url: '/contact',
   },
 };
@@ -31,8 +30,8 @@ export default function ContactPage() {
                   <i className="fa fa-map-marker" aria-hidden="true" />
                 </div>
                 <div className="contact__widget__item__text">
-                  <h4>Address</h4>
-                  <p>{siteConfig.address.street}</p>
+                  <h4>Experience</h4>
+                  <p>Nearly 10 years of videography in the UAE</p>
                 </div>
               </div>
             </div>
@@ -42,8 +41,8 @@ export default function ContactPage() {
                   <i className="fa fa-phone" aria-hidden="true" />
                 </div>
                 <div className="contact__widget__item__text">
-                  <h4>Hotline</h4>
-                  <p>{siteConfig.phones.join(' • ')}</p>
+                  <h4>Video services</h4>
+                  <p>Events, corporate, and brand films</p>
                 </div>
               </div>
             </div>
@@ -53,8 +52,8 @@ export default function ContactPage() {
                   <i className="fa fa-envelope" aria-hidden="true" />
                 </div>
                 <div className="contact__widget__item__text">
-                  <h4>Email</h4>
-                  <p>{siteConfig.email}</p>
+                  <h4>Project enquiries</h4>
+                  <p>Share your brief using the form below</p>
                 </div>
               </div>
             </div>
@@ -67,15 +66,26 @@ export default function ContactPage() {
         <div className="container">
           <div className="row">
             <div className="col-lg-6 col-md-6">
-              <div className="contact__map">
-                <iframe
-                  title="Studio Location Map"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387190.2798902705!2d-74.25986790365917!3d40.697670067823786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sbd!4v1596152431947!5m2!1sen!2sbd"
-                  height="450"
-                  style={{ border: 0 }}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+              <div
+                className="contact__map"
+                role="region"
+                aria-label="Project planning information"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '40px',
+                  background: '#1a083d',
+                  textAlign: 'center',
+                }}
+              >
+                <div>
+                  <h3>Let’s plan your video</h3>
+                  <p>
+                    Tell us what you want to capture, where the shoot will take place, and how you plan to use
+                    the finished film.
+                  </p>
+                </div>
               </div>
             </div>
             <div className="col-lg-6 col-md-6">

@@ -1,4 +1,4 @@
-/* Next.js App Router Overrides & Enhancements for Videograph Template */
+/* Next.js App Router styles for FM Media */
 
 html {
   scroll-behavior: smooth;
@@ -6,8 +6,19 @@ html {
 
 .header__logo img,
 .footer__top__logo img {
-  height: auto;
+  display: block;
+  width: 68px;
+  height: 64px;
   max-width: 100%;
+  object-fit: contain;
+}
+
+.header__logo {
+  padding: 20px 0;
+}
+
+.header__nav__option .header__nav__menu {
+  margin-right: 0;
 }
 
 /* Ensure background images render cleanly without jQuery data-setbg flash */
@@ -59,7 +70,7 @@ html {
   position: relative;
 }
 
-.hero__item > .container {
+.hero .hero__item > .container:not(.hero__cta) {
   position: relative;
 }
 
@@ -132,9 +143,9 @@ html {
   border-bottom-color: #ffffff;
 }
 
-.hero__text span,
-.hero__text h1,
-.hero__text h2 {
+.hero .hero__text span,
+.hero .hero__text h1,
+.hero .hero__text h2 {
   top: 0;
   opacity: 1;
   animation: heroTextReveal 0.3s ease both;
@@ -196,26 +207,102 @@ html {
 }
 
 @media only screen and (max-width: 767px) {
+  .hero .hero__item {
+    display: flex;
+    align-items: center;
+    height: min(680px, 100vh);
+    min-height: 600px;
+    padding-top: 0;
+  }
+
+  .hero .hero__item > .container:not(.hero__cta) {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .hero__item .row {
+    align-items: center;
+    width: 100%;
+  }
+
   .hero__image {
-    top: -80px;
-    width: 52%;
-    opacity: 0.65;
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    opacity: 1;
+    transform: translateX(-50%);
+    animation: none;
   }
 
-  .hero__text {
-    max-width: 58%;
+  .hero__image::after {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(10, 1, 25, 0.82), rgba(10, 1, 25, 0.42)),
+      linear-gradient(0deg, rgba(10, 1, 25, 0.62), transparent 68%);
+    content: '';
   }
 
-  .hero__text h1 {
-    font-size: 40px;
-    line-height: 40px;
+  .hero__image img {
+    filter: brightness(0.9);
+    object-position: center;
+  }
+
+  .hero .hero__text,
+  .hero .hero__text--raised {
+    max-width: 100%;
+    padding: 0 18px;
+    transform: none;
+  }
+
+  .hero .hero__text span {
+    position: relative;
+    top: 0;
+    opacity: 1;
+    max-width: 28ch;
+    margin-bottom: 14px;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    line-height: 1.5;
+  }
+
+  .hero .hero__text h1,
+  .hero .hero__text h2 {
+    position: relative;
+    top: 0;
+    opacity: 1;
+    max-width: 15ch;
+    margin-bottom: 0;
+    font-size: clamp(32px, 9.5vw, 42px);
+    line-height: 1.05;
+    overflow-wrap: normal;
+  }
+
+  .hero__cta.container {
+    bottom: 88px;
+    width: 100%;
+    padding: 0 33px;
+  }
+
+  .hero__dots {
+    bottom: 20px;
+  }
+
+  .hero__dots-inner {
+    padding: 0 18px;
   }
 }
 
 @media only screen and (max-width: 479px) {
-  .hero__text h1 {
-    font-size: 30px;
-    line-height: 40px;
+  .hero .hero__text h1,
+  .hero .hero__text h2 {
+    font-size: clamp(30px, 8.5vw, 36px);
+    line-height: 1.08;
   }
 }
 
@@ -224,8 +311,11 @@ html {
   .hero__text h1,
   .hero__text h2,
   .hero__cta .primary-btn,
-  .hero__image {
+  .hero__image,
+  .vg-mobile-drawer,
+  .vg-mobile-toggle {
     animation: none;
+    transition: none;
   }
 }
 
@@ -345,31 +435,66 @@ html {
 /* Mobile Nav Toggle */
 .vg-mobile-toggle {
   display: none;
-  background: #222222;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 5, 40, 0.5);
   color: #ffffff;
-  border: none;
-  padding: 8px 14px;
+  border: 1px solid rgba(0, 191, 231, 0.45);
+  border-radius: 999px;
+  padding: 10px 15px;
   font-family: var(--font-play), sans-serif;
-  font-size: 14px;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   cursor: pointer;
   float: right;
-  margin-top: 4px;
+  gap: 9px;
+  margin-top: 0;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.vg-mobile-toggle:hover {
+  background: rgba(0, 191, 231, 0.14);
+  border-color: rgba(0, 191, 231, 0.85);
+  transform: translateY(-1px);
+}
+
+.vg-mobile-toggle:focus-visible {
+  outline: 2px solid #00bfe7;
+  outline-offset: 3px;
 }
 
 @media only screen and (max-width: 991px) {
+  .header .container {
+    position: relative;
+  }
+
   .vg-mobile-toggle {
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  }
+
+  #mobile-menu-wrap {
+    position: absolute;
+    top: 100%;
+    right: 15px;
+    left: 15px;
+    z-index: 20;
   }
 
   .vg-mobile-drawer {
-    background: #1a083d;
-    padding: 15px 20px;
-    margin-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+    padding: 8px;
+    border: 1px solid rgba(0, 191, 231, 0.24);
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(27, 8, 62, 0.97), rgba(7, 5, 34, 0.97));
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(18px);
+    animation: mobileMenuEnter 0.22s ease both;
   }
 
   .vg-mobile-drawer ul {
@@ -378,26 +503,55 @@ html {
     padding: 0;
   }
 
-  .vg-mobile-drawer ul li {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  .vg-mobile-drawer > ul > li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   }
 
-  .vg-mobile-drawer ul li:last-child {
+  .vg-mobile-drawer > ul > li:last-child {
     border-bottom: none;
   }
 
   .vg-mobile-drawer ul li a {
-    display: block;
-    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-left: 2px solid transparent;
+    border-radius: 8px;
     color: #ffffff;
     font-family: var(--font-play), sans-serif;
     text-transform: uppercase;
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease, padding 0.2s ease;
   }
 
-  .vg-mobile-drawer ul li ul.dropdown {
-    padding-left: 16px;
-    background: rgba(0, 0, 0, 0.2);
+  .vg-mobile-drawer ul li a:hover,
+  .vg-mobile-drawer ul li a:focus-visible {
+    padding-left: 19px;
+    background: rgba(0, 191, 231, 0.1);
+    color: #ffffff;
+    outline: none;
+  }
+
+  .vg-mobile-drawer > ul > li.active > a {
+    border-left-color: #00bfe7;
+    background: rgba(0, 191, 231, 0.12);
+    color: #ffffff;
+  }
+}
+
+@keyframes mobileMenuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

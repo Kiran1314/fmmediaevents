@@ -4,29 +4,19 @@ import JsonLd from '@/components/JsonLd';
 import { fullServicesList, siteConfig } from '@/data/siteData';
 
 export const metadata = {
-  title: 'Video Production Services | Motion Graphics, Editing & Distribution',
+  title: 'Videography Services in the UAE | FM Media',
   description:
-    'Explore end-to-end video production services including scriptwriting, motion graphics, commercial cinematography, color grading, and video hosting.',
+    'Explore event, corporate, brand, interview, and social video services from an experienced UAE videographer.',
   alternates: {
     canonical: '/services',
   },
   openGraph: {
-    title: 'Our Services | Videograph',
-    description:
-      'Scriptwriting, motion graphics, commercial filming, video hosting, and multi-channel distribution.',
+    title: 'Videography Services | FM Media',
+    description: 'Professional video production for events, businesses, and brands across the UAE.',
     url: '/services',
     images: ['/img/calltos-bg.jpg'],
   },
 };
-
-const partnerLogos = [
-  '/img/logo/logo-1.png',
-  '/img/logo/logo-2.png',
-  '/img/logo/logo-3.png',
-  '/img/logo/logo-4.png',
-  '/img/logo/logo-5.png',
-  '/img/logo/logo-6.png',
-];
 
 export default function ServicesPage() {
   const serviceSchema = {
@@ -82,12 +72,12 @@ export default function ServicesPage() {
             <div className="row d-flex justify-content-center">
               <div className="col-lg-10 text-center">
                 <div className="callto__text">
-                  <h2>CREATE AWESOME VIDEOS WITH WIDEO’S POWERFUL FEATURES</h2>
+                  <h2>Make your next video project feel clear from the start.</h2>
                   <p>
-                    Videograph combines all the creative and technical expertise you need to produce
-                    high-converting videos and presentations.
+                    Share your brief, audience, and timeline. We’ll shape a practical production plan
+                    and create a finished film that fits how you want to use it.
                   </p>
-                  <Link href="/contact">Start your stories</Link>
+                  <Link href="/contact">Discuss your project</Link>
                 </div>
               </div>
             </div>
@@ -95,20 +85,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Partner Logos */}
-      <div className="logo spad">
-        <div className="container">
-          <div className="row align-items-center text-center">
-            {partnerLogos.map((logoSrc, idx) => (
-              <div key={idx} className="col-lg-2 col-md-4 col-6 mb-4">
-                <span className="logo__item d-inline-block">
-                  <img src={logoSrc} alt={`Client Studio Partner ${idx + 1}`} />
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
     </>
   );
 }

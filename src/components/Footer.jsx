@@ -1,49 +1,17 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
 import { siteConfig } from '@/data/siteData';
 
 export default function Footer() {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setSubscribed(true);
-    setNewsletterEmail('');
-  };
-
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer__top">
           <div className="row">
-            <div className="col-lg-6 col-md-6">
+            <div className="col-lg-12">
               <div className="footer__top__logo">
                 <Link href="/" aria-label={`${siteConfig.name} Home`}>
-                  <img src="/img/logo.png" alt={`${siteConfig.name} Logo`} width={167} height={30} />
+                  <img src="/img/fmedia-main-logo.png" alt={`${siteConfig.name} Logo`} width={68} height={64} />
                 </Link>
-              </div>
-            </div>
-            <div className="col-lg-6 col-md-6">
-              <div className="footer__top__social">
-                <a href={siteConfig.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                  <i className="fa fa-facebook" aria-hidden="true" />
-                </a>
-                <a href={siteConfig.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                  <i className="fa fa-twitter" aria-hidden="true" />
-                </a>
-                <a href={siteConfig.socials.dribbble} target="_blank" rel="noopener noreferrer" aria-label="Dribbble">
-                  <i className="fa fa-dribbble" aria-hidden="true" />
-                </a>
-                <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                  <i className="fa fa-instagram" aria-hidden="true" />
-                </a>
-                <a href={siteConfig.socials.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                  <i className="fa fa-youtube-play" aria-hidden="true" />
-                </a>
               </div>
             </div>
           </div>
@@ -55,8 +23,8 @@ export default function Footer() {
               <div className="footer__option__item">
                 <h5>About us</h5>
                 <p>
-                  Formed in 2006 by Matt Hobbs and Cael Jones, Videograph is an award-winning, full-service
-                  production company specializing in commercial and broadcast video storytelling.
+                  Professional videography for events, businesses, and brands in the UAE, backed by nearly
+                  a decade of experience.
                 </p>
                 <Link href="/about" className="read__more">
                   Read more <span className="arrow_right" />
@@ -67,17 +35,13 @@ export default function Footer() {
               <div className="footer__option__item">
                 <h5>Who we are</h5>
                 <ul>
-                  <li>
-                    <Link href="/about">Team</Link>
-                  </li>
-                  <li>
-                    <Link href="/about">Careers</Link>
-                  </li>
+                  <li><Link href="/about">About FM Media</Link></li>
+                  <li><Link href="/services">How we work</Link></li>
                   <li>
                     <Link href="/contact">Contact us</Link>
                   </li>
                   <li>
-                    <Link href="/contact">Locations</Link>
+                    <Link href="/portfolio">Portfolio</Link>
                   </li>
                 </ul>
               </div>
@@ -87,38 +51,27 @@ export default function Footer() {
                 <h5>Our work</h5>
                 <ul>
                   <li>
-                    <Link href="/portfolio">Feature</Link>
+                    <Link href="/portfolio">Event films</Link>
                   </li>
                   <li>
-                    <Link href="/portfolio">Latest</Link>
+                    <Link href="/portfolio">Corporate videos</Link>
                   </li>
                   <li>
-                    <Link href="/blog">Browse Archive</Link>
+                    <Link href="/blog">Video insights</Link>
                   </li>
                   <li>
-                    <Link href="/services">Video for web</Link>
+                    <Link href="/services">All services</Link>
                   </li>
                 </ul>
               </div>
             </div>
             <div className="col-lg-4 col-md-12">
               <div className="footer__option__item">
-                <h5>Newsletter</h5>
-                <p>Subscribe for production insights, behind-the-scenes reels, and studio updates.</p>
-                <form onSubmit={handleSubscribe}>
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    aria-label="Email address"
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    required
-                  />
-                  <button type="submit" aria-label="Subscribe">
-                    <i className="fa fa-send" aria-hidden="true" />
-                  </button>
-                </form>
-                {subscribed && <p className="vg-form-status">Thank you for subscribing to our newsletter.</p>}
+                <h5>Have a project in mind?</h5>
+                <p>Tell us what you want to film, where it will happen, and how you plan to use the finished video.</p>
+                <Link href="/contact" className="read__more">
+                  Start a conversation <span className="arrow_right" />
+                </Link>
               </div>
             </div>
           </div>
@@ -128,7 +81,7 @@ export default function Footer() {
           <div className="row">
             <div className="col-lg-12 text-center">
               <p className="footer__copyright__text">
-                Copyright &copy; {new Date().getFullYear()} All rights reserved | {siteConfig.name} Production Studio
+                Copyright &copy; {new Date().getFullYear()} All rights reserved | {siteConfig.name} Videography
               </p>
             </div>
           </div>

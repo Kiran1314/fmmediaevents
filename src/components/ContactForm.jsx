@@ -41,7 +41,7 @@ export default function ContactForm() {
 
   return (
     <div className="contact__form">
-      <h3>Get in touch</h3>
+      <h3>Tell us about your project</h3>
       <form onSubmit={handleSubmit}>
         <input
           type="text"
@@ -64,15 +64,15 @@ export default function ContactForm() {
         <input
           type="text"
           name="website"
-          placeholder="Website"
-          aria-label="Your Website"
+          placeholder="Company or project website (optional)"
+          aria-label="Company or project website (optional)"
           value={formData.website}
           onChange={(e) => setFormData({ ...formData, website: e.target.value })}
         />
         <textarea
           name="message"
-          placeholder="Message"
-          aria-label="Your Message"
+          placeholder="What would you like to film? Include the location, date, and intended use."
+          aria-label="Project details, including filming location, date, and intended use"
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           required
